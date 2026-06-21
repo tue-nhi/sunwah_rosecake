@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunwah Rose Cake Project</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500&display=swap');
+
+        :root {
+            --burgundy: #6b1d2f;
+            --dark-burgundy: #4a111e;
+            --cream: #faf6f0;
+            --warm-beige: #efe8dd;
+            --accent-gold: #c39b62;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; 
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            color: var(--dark-burgundy);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Cursor */
+        .cursor-dot, .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+        .cursor-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--burgundy);
+        }
+        .cursor-outline {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(107, 29, 47, 0.4);
+            transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                        height 0.3s cubic-bezier(0.16, 1, 0.3, 1), 
+                        background-color 0.3s;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 5vw;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background-color: rgba(250, 246, 240, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(107, 29, 47, 0.1);
+            transition: all 0.5s ease;
+        }
+        .logo {
+            font-size: 26px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--burgundy);
+        }
+        .menu-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        .menu-links a {
+            color: var(--dark-burgundy);
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .menu-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* The "Blooming" Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: scale(0.85) translateY(30px); 
+            transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: scale(1) translateY(0); 
+        }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+
+        /* Generic Layout */
+        section { padding: 15vh 10vw; }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-size: 3.5rem;
+            color: var(--burgundy);
+            margin-bottom: 15px;
+        }
+        .line {
+            width: 60px;
+            height: 1px;
+            background-color: var(--accent-gold);
+            margin: 0 auto;
+        }
+
+        /* Standardized Image Placeholder with Background Cover */
+        .img-placeholder {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            margin-bottom: 25px;
+            background-color: var(--warm-beige); 
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+            border: 1px solid rgba(107, 29, 47, 0.15);
+        }
+
+        /* The Frosted "Cloche" Overlay */
+        .cloche-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(250, 246, 240, 0.5); 
+            backdrop-filter: blur(10px); 
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(107, 29, 47, 0.8);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+        }
+
+        /* The Hover Action: Lifting the Cloche */
+        .menu-card:hover .cloche-overlay {
+            transform: translateY(-30px); 
+            opacity: 0; 
+            backdrop-filter: blur(0px); 
+            -webkit-backdrop-filter: blur(0px);
+            visibility: hidden;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: transparent;
+            border: 1px solid var(--burgundy);
+            color: var(--burgundy);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            margin-top: 20px;
+        }
+        .btn:hover {
+            background-color: var(--burgundy);
+            color: var(--cream);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 80px;
+        }
+        
+        .hero-bg-placeholder {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('images/hero-background.jpg');
+            background-size: cover;
+            background-position: center;
+            background-color: var(--warm-beige); /* Fallback */
+            z-index: -1;
+        }
+        
+        .hero-content {
+            text-align: center;
+            background: rgba(250, 246, 240, 0.85);
+            padding: 60px 80px;
+            border: 1px solid rgba(107, 29, 47, 0.1);
+        }
+        .hero h1 {
+            font-size: 6vw;
+            color: var(--burgundy);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        /* About Us */
+        .grid-half {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6vw;
+            align-items: center;
+        }
+        .about-text h3 {
+            font-size: 2.2rem;
+            color: var(--burgundy);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .about-text p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        /* Menu Tabs Section */
+        .menu-section {
+            background-color: var(--warm-beige);
+        }
+        .tab-controls {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 60px;
+            border-bottom: 1px solid rgba(107, 29, 47, 0.2);
+            padding-bottom: 20px;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(107, 29, 47, 0.5);
+            position: relative;
+            padding-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: -21px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--burgundy);
+            transition: width 0.4s ease;
+        }
+        .tab-btn.active {
+            color: var(--burgundy);
+            font-weight: 500;
+        }
+        .tab-btn.active::after { width: 100%; }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        .tab-content.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .menu-card {
+            background-color: var(--cream);
+            border: 1px solid rgba(107, 29, 47, 0.1);
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(107, 29, 47, 0.05);
+        }
+        .menu-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--burgundy);
+            margin-bottom: 10px;
+        }
+        .menu-card p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background-color: var(--dark-burgundy);
+            color: var(--cream);
+            text-align: center;
+        }
+        .contact-section h2 { color: var(--cream); }
+        .contact-section .line { background-color: var(--accent-gold); }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 1px solid rgba(250, 246, 240, 0.3);
+            color: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            transition: border-color 0.3s;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+        .contact-form .btn {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+        .contact-form .btn:hover {
+            background-color: var(--accent-gold);
+            color: var(--dark-burgundy);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px;
+            text-align: center;
+            background-color: var(--cream);
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: #888;
+            text-transform: uppercase;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <nav id="navbar">
+        <div class="logo">The Sunwah Rose Cake</div>
+        <ul class="menu-links">
+            <li><a class="hover-target" href="#about">Our Mission</a></li>
+            <li><a class="hover-target" href="#menu">The Collection</a></li>
+            <li><a class="hover-target" href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="home">
+        <div class="hero-bg-placeholder"></div>
+        <div class="hero-content reveal">
+            <h1>The Yunnan Rose Cake</h1>
+            <p>A Poetic Experience in Hanoi</p>
+        </div>
+    </header>
+
+    <section id="about">
+        <div class="section-header reveal">
+            <h2>Our Mission</h2>
+            <div class="line"></div>
+        </div>
+        <div class="grid-half">
+            <div class="reveal delay-1" style="height: 500px; width: 100%; overflow: hidden;">
+                <img src="images/store-interior.jpg" alt="Domaine de la Rose Interior" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <div class="about-text reveal delay-2">
+                <h3>Redefining the Pastry Paradigm</h3>
+                <p>At Sunwah rose cake, we are not simply baking pastries; we are filling a premium vacuum in Hanoi's lifestyle landscape. Our mission is to elevate the authentic Yunnan rose cake from a casual commodity into an aspirational, curated lifestyle brand.</p>
+                <p>Housed within our 2-floor boutique café, every detail—from the brushed brass fixtures to the subtle "ngọt thanh" flavor profile of our cakes—is designed to deliver a highly immersive, poetic tea ritual for the modern connoisseur.</p>
+                <a href="#menu" class="btn hover-target">Discover the Ritual</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <div class="section-header reveal">
+            <h2>The Collection</h2>
+            <div class="line"></div>
+        </div>
+
+        <div class="tab-controls reveal delay-1">
+            <button class="tab-btn hover-target active" onclick="openTab('cakes')">The Pastries</button>
+            <button class="tab-btn hover-target" onclick="openTab('drinks')">Drinks</button>
+            <button class="tab-btn hover-target" onclick="openTab('gifts')">Gifting</button>
+        </div>
+
+        <div id="cakes" class="tab-content active">
+            <div class="menu-grid">
+                <div class="menu-card reveal delay-1">
+                    <div class="img-placeholder" style="background-image: url('images/signature-rose.jpg');">
+                        <div class="cloche-overlay"></div>
+                    </div>
+                    <h4>The Signature Rose</h4>
+                    <p>The authentic Yunnan flaky pastry. Baked fresh daily, offering a subtle, elegant sweetness perfect for the northern palate.</p>
+                    <a href="#order" class="btn hover-target">Order Now</a>
+                </div>
+                <div class="menu-card reveal delay-2">
+                    <div class="img-placeholder" style="background-image: url('images/apple-swirl.jpg');">
+                        <div class="cloche-overlay"></div>
+                    </div>
+                    <h4>Molten Lava Rose Cake</h4>
+                    <p>Ultra-thin, caramelized apple slices rolled with our rose dough into the shape of an actual blooming rose.</p>
+                    <a href="#order" class="btn hover-target">Order Now</a>
+                </div>
+                <div class="menu-card reveal delay-3">
+                    <div class="img-placeholder" style="background-image: url('images/mille-feuille.jpg');">
+                        <div class="cloche-overlay"></div>
+                    </div>
+                    <h4>Earl Grey Mille-Feuille</h4>
+                    <p>Flaky pastry layered with Earl Grey tea-infused cream and vibrant rose petal jelly. A French-Asian masterpiece.</p>
+                    <a href="#order" class="btn hover-target">Order Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="drinks" class="tab-content">
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="img-placeholder" style="background-image: url('images/jasmine-oolong.jpg');">
+                        <div class="cloche-overlay"></div>
+                    </div>
+                    <h4>Jasmine & Roasted Rice</h4>
+                    <p>Signature Jasmine-infused Oolong milk tea paired with the nutty, toasted aroma of roasted rice boba.</p>
+                    <a href="#order" class="btn hover-target">Order Now</a>
+                </div>
+                <div class="menu-card">
+                    <div class="img-placeholder" style="background-image: url('images/bao-loc-oolong.jpg');">
+                        <div class="cloche-overlay"></div>
+                    </div>
+                    <h4>Bảo Lộc Oolong</h4>
+                    <p>Deeply roasted pure Oolong from Bảo Lộc, served over ice and topped with a savory macadamia foam.</p>
+                    <a href="#order" class="btn hover-target">Order Now</a>
+                </div>
+                <div class="menu-card">
+                    <div class="img-placeholder" style="background-image: url('images/lotus-lychee.jpg');">
+                        <div class="cloche-overlay"></div>
+                    </div>
+                    <h4>Hanoi Lotus Cold Brew</h4>
+                    <p>Delicate, cold-brewed lotus green tea blended with fresh lychee. An incredibly refreshing palate cleanser.</p>
+                    <a href="#order" class="btn hover-target">Order Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="gifts" class="tab-content">
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="img-placeholder" style="background-image: url('images/single-sleeve.jpg');">
+                        <div class="cloche-overlay"></div>
+                    </div>
+                    <h4>The Single Sleeve</h4>
+                    <p>A rigid, open-faced slide box holding one premium cake. Perfect for dine-in photography and impulse takeaways.</p>
+                    <a href="#order" class="btn hover-target">Pre-Order</a>
+                </div>
+                <div class="menu-card">
+                    <div class="img-placeholder" style="background-image: url('images/artisan-4-pack.jpg');">
+                        <div class="cloche-overlay"></div>
+                    </div>
+                    <h4>The Artisan 4-Pack</h4>
+                    <p>Our "Botanical Window" box sealed with a frosted vellum sleeve. Replaces standard cake slices for premium casual gifting.</p>
+                    <a href="#order" class="btn hover-target">Pre-Order</a>
+                </div>
+                <div class="menu-card">
+                    <div class="img-placeholder" style="background-image: url('images/b2b-asteroid-box.jpg');">
+                        <div class="cloche-overlay"></div>
+                    </div>
+                    <h4>The Asteroid Box (B2B)</h4>
+                    <p>Midnight blue magnetic-closure box featuring 6 cakes and a branded tin of Oolong tea. The ultimate corporate gift.</p>
+                    <a href="#order" class="btn hover-target">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="section-header reveal">
+            <h2>Reserve the Experience</h2>
+            <div class="line"></div>
+            <p class="reveal delay-1" style="margin-top: 20px; font-size: 0.9rem; letter-spacing: 1px;">For corporate B2B inquiries and event bookings.</p>
+        </div>
+        <form class="contact-form reveal delay-2">
+            <input type="text" placeholder="Your Name or Company" required>
+            <input type="email" placeholder="Email Address" required>
+            <textarea rows="5" placeholder="Inquiry Details (e.g., Mid-Autumn Corporate Order)" required></textarea>
+            <button type="submit" class="btn hover-target">Send Inquiry</button>
+        </form>
+    </section>
+
+    <footer>
+        &copy; 2026 Sunwah Rose Cake Project. <br> Hanoi | Ho Chi Minh City, Vietnam
+    </footer>
+
+    <script>
+        // Custom Cursor Logic
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorOutline = document.getElementById('cursor-outline');
+        const hoverTargets = document.querySelectorAll('.hover-target, button, input, textarea, .menu-card');
+
+        window.addEventListener('mousemove', function (e) {
+            const posX = e.clientX;
+            const posY = e.clientY;
+            cursorDot.style.left = `${posX}px`;
+            cursorDot.style.top = `${posY}px`;
+            cursorOutline.animate({
+                left: `${posX}px`,
+                top: `${posY}px`
+            }, { duration: 400, fill: "forwards" });
+        });
+
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                cursorOutline.style.width = '60px';
+                cursorOutline.style.height = '60px';
+                cursorOutline.style.backgroundColor = 'rgba(107, 29, 47, 0.05)';
+            });
+            target.addEventListener('mouseleave', () => {
+                cursorOutline.style.width = '40px';
+                cursorOutline.style.height = '40px';
+                cursorOutline.style.backgroundColor = 'transparent';
+            });
+        });
+
+        // Tab Switching Logic
+        function openTab(tabName) {
+            let i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+                tabcontent[i].classList.remove("active");
+            }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            const activeTab = document.getElementById(tabName);
+            activeTab.style.display = "block";
+            
+            setTimeout(() => { activeTab.classList.add("active"); }, 10); 
+            event.currentTarget.classList.add("active");
+        }
+
+        // Intersection Observer for Scroll Reveals
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.style.padding = "15px 5vw";
+                nav.style.boxShadow = "0 4px 20px rgba(0,0,0,0.05)";
+            } else {
+                nav.style.padding = "25px 5vw";
+                nav.style.boxShadow = "none";
+            }
+        });
+    </script>
+</body>
+</html>
